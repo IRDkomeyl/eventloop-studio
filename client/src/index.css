@@ -1,0 +1,427 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Doran Pro Editorial Display Family */
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-Thin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/doran/Doran-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-Thin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-Light.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Doran FaNum';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/doran/DoranFaNum-ExtraBold.woff2') format('woff2');
+}
+
+@layer base {
+  :root {
+    /* Alabaster Paper & Carbon Ink (Light Theme — Crisp, Zero Brown/Green) */
+    --bg-canvas: 243 245 249;      /* #F3F5F9 Architectural Paper */
+    --bg-surface: 255 255 255;     /* #FFFFFF Pure White Card */
+    --bg-elevated: 234 238 245;    /* #EAEEF5 Cool Stone Well */
+    --bg-code: 248 250 253;        /* #F8FAFD Drafting Paper Code Well */
+    --text-primary: 17 21 30;      /* #11151E Carbon Ink */
+    --text-secondary: 74 84 104;   /* #4A5468 Slate Graphite */
+    --text-muted: 123 133 153;     /* #7B8599 Cool Slate */
+
+    /* Coral Vermilion · Royal Cobalt · Clean Gold (Zero Green) */
+    --accent-primary: 202 65 36;   /* #CA4124 Vermilion Coral */
+    --accent-secondary: 37 99 214; /* #2563D6 Crisp Royal Cobalt */
+    --accent-ochre: 176 116 20;    /* #B07414 Warm Gold */
+
+    --border-hairline: rgba(17, 21, 30, 0.09);
+    --border-strong: rgba(17, 21, 30, 0.19);
+
+    --cm-bg: #f8fafd;
+    --cm-gutter: #eef2f8;
+    --cm-gutter-text: #7b8599;
+    --cm-border: rgba(17, 21, 30, 0.09);
+    color-scheme: light;
+  }
+
+  html.dark {
+    /* Nocturnal Atelier & Smoked Graphite (Dark Theme — Soulful Depth, Zero Generic AI-Navy/Brown/Green) */
+    --bg-canvas: 14 16 21;         /* #0E1015 Deep Nocturnal Charcoal */
+    --bg-surface: 25 28 36;        /* #191C24 Machined Smoked Graphite */
+    --bg-elevated: 35 39 50;       /* #232732 Raised Anodized Steel */
+    --bg-code: 10 11 15;           /* #0A0B0F Deep Carved Inkwell */
+    --text-primary: 240 242 246;   /* #F0F2F6 Warm Alabaster Ink */
+    --text-secondary: 168 175 190; /* #A8AFBE Brushed Steel Silver */
+    --text-muted: 117 124 140;     /* #757C8C Muted Graphite */
+
+    --accent-primary: 238 104 75;  /* #EE684B Signal Terracotta Coral */
+    --accent-secondary: 92 156 255;/* #5C9CFF Luminous Sapphire Cobalt */
+    --accent-ochre: 229 178 82;    /* #E5B252 Brushed Champagne Brass */
+
+    --border-hairline: rgba(242, 245, 252, 0.105);
+    --border-strong: rgba(242, 245, 252, 0.2);
+
+    --cm-bg: #0a0b0f;
+    --cm-gutter: #101218;
+    --cm-gutter-text: #70788c;
+    --cm-border: rgba(242, 245, 252, 0.105);
+    color-scheme: dark;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    font-family: 'Inter', 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    line-height: 1.75;
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-primary));
+    overflow-x: hidden;
+  }
+
+  /* Enforce Vazirmatn cleanly across body prose & controls in Persian RTL */
+  html[lang='fa'],
+  html[dir='rtl'],
+  html[dir='rtl'] body,
+  html[dir='rtl'] button,
+  html[dir='rtl'] input,
+  html[dir='rtl'] select,
+  html[dir='rtl'] textarea {
+    font-family: 'Vazirmatn', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  /* Use Doran FaNum automatically for RTL display headings (keeps Latin digits in dir="auto" EN titles) */
+  .font-display:dir(rtl) {
+    font-family: 'Doran FaNum', 'Doran', 'Vazirmatn', 'Inter', ui-sans-serif, sans-serif;
+  }
+
+  /* Generous breathing room between lines across English & Persian text */
+  p,
+  li,
+  .studio-prose {
+    line-height: 1.8;
+  }
+
+  html[dir='rtl'] p,
+  html[dir='rtl'] li,
+  html[dir='rtl'] .studio-prose {
+    line-height: 2.08;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3 {
+    line-height: 1.5;
+  }
+
+  /* Crucial for Persian/Arabic cursive glyph joining: letter-spacing breaks ligatures */
+  html[dir='rtl'] [class*='tracking-']:not(.font-mono):not(code):not(pre) {
+    letter-spacing: 0 !important;
+  }
+
+  code,
+  pre {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, monospace !important;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, 'Vazirmatn', monospace !important;
+  }
+}
+
+/* Top-to-Bottom Curtain View Transition for Dark <-> Light Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
+}
+
+/* Studio Surface Tiers (Tactile Machined Depth & Atmospheric Studio Lighting) */
+.studio-surface {
+  background-color: rgb(var(--bg-surface));
+  border: 1px solid var(--border-hairline);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 24px -18px rgba(17, 21, 30, 0.14);
+}
+
+html.dark .studio-surface {
+  background-color: rgba(25, 28, 36, 0.94);
+  background-image: linear-gradient(
+    168deg,
+    rgba(44, 49, 64, 0.54) 0%,
+    rgba(25, 28, 36, 0.94) 52%,
+    rgba(17, 19, 25, 0.98) 100%
+  );
+  border-color: rgba(242, 245, 252, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+    0 20px 42px -22px rgba(0, 0, 0, 0.88);
+}
+
+.studio-surface-solid {
+  background-color: rgb(var(--bg-surface));
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 22px 48px -18px rgba(17, 21, 30, 0.2);
+}
+
+html.dark .studio-surface-solid {
+  background-color: #191c24;
+  background-image: linear-gradient(168deg, #252936 0%, #191c24 58%, #14171e 100%);
+  border-color: rgba(242, 245, 252, 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 26px 58px -18px rgba(0, 0, 0, 0.92);
+}
+
+.studio-elevated {
+  background-color: rgb(var(--bg-elevated));
+  border: 1px solid var(--border-hairline);
+}
+
+html.dark .studio-elevated {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 8px 18px -12px rgba(0, 0, 0, 0.62);
+}
+
+html.dark .bg-codebg {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.studio-border {
+  border-color: var(--border-hairline);
+}
+
+.studio-ambient {
+  background-color: rgb(var(--bg-canvas));
+  background-image: linear-gradient(180deg, #f6f8fc 0%, #f2f4f8 58%, #eceff5 100%);
+}
+
+html.dark .studio-ambient {
+  background-color: rgb(var(--bg-canvas));
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 52% at 50% -14%, rgba(98, 156, 255, 0.16), transparent 68%),
+    radial-gradient(ellipse 62% 48% at 10% 18%, rgba(238, 104, 75, 0.11), transparent 64%),
+    radial-gradient(ellipse 58% 46% at 90% 58%, rgba(98, 156, 255, 0.085), transparent 68%),
+    radial-gradient(ellipse 64% 48% at 24% 88%, rgba(229, 178, 82, 0.075), transparent 68%),
+    linear-gradient(180deg, #161923 0%, #101218 46%, #0b0d11 100%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 140px 140px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed, fixed, fixed, fixed;
+}
+
+/* Hide scrollbars cleanly for horizontal pill rails while keeping scroll active */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================================
+ * Custom Designed Studio Scrollbar
+ * ============================================================================ */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--accent-primary) / 0.55) rgb(var(--bg-elevated) / 0.6);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg-code));
+  border-left: 1px solid var(--border-hairline);
+}
+
+::-webkit-scrollbar-track:horizontal {
+  border-left: none;
+  border-top: 1px solid var(--border-hairline);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--accent-primary) / 0.45);
+  border: 2.5px solid transparent;
+  background-clip: padding-box;
+  border-radius: 9999px;
+  transition: background-color 180ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--accent-primary) / 0.85);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgb(var(--accent-primary));
+}
+
+::-webkit-scrollbar-corner {
+  background: rgb(var(--bg-code));
+}
+
+/* Slimmer scrollbar inside CodeMirror & compact panes */
+.cm-scroller::-webkit-scrollbar,
+.studio-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.cm-scroller::-webkit-scrollbar-thumb,
+.studio-scroll::-webkit-scrollbar-thumb {
+  border-width: 2px;
+}
+
+/* Range Scrubber styled to studio palette */
+input[type='range'].studio-scrubber {
+  direction: ltr;
+  accent-color: rgb(var(--accent-primary));
+}
+
+/* CodeMirror active executing line highlight */
+.cm-active-sim-line {
+  background: rgb(var(--accent-primary) / 0.13) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--accent-primary));
+}
+
+.cm-error-sim-line {
+  background: rgb(var(--accent-primary) / 0.22) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--accent-primary));
+}
+
+.cm-editor {
+  height: 100%;
+  direction: ltr !important;
+  text-align: left !important;
+  background-color: var(--cm-bg) !important;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+  font-size: 13px !important;
+}
+
+.cm-gutters {
+  background-color: var(--cm-gutter) !important;
+  border-right: 1px solid var(--cm-border) !important;
+  color: var(--cm-gutter-text) !important;
+}
+
+.cm-activeLineGutter {
+  background-color: rgb(var(--accent-primary) / 0.14) !important;
+  color: rgb(var(--accent-primary)) !important;
+}
