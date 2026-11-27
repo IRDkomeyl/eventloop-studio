@@ -195,11 +195,13 @@ eventloop-studio/
 │   │   └── validators/schemas.ts  # Zod request & query validation schemas
 │   └── tests/                     # api.test.ts (18)
 ├── .env.example                   # Environment variable template
+├── .gitattributes                 # Cross-platform line ending rules (CRLF for .bat)
 ├── docker-compose.yml             # Postgres 16 + Express API + Nginx client
 ├── LICENSE                        # Apache License 2.0
 ├── NOTICE                         # Copyright & attribution notice
 ├── README.md                      # English documentation
-└── README.fa.md                   # Persian (فارسی) documentation
+├── README.fa.md                   # Persian (فارسی) documentation
+└── setup-and-run.bat              # One-click Windows installer & launcher
 ```
 
 ---
@@ -223,7 +225,15 @@ Base path: `/api` (proxied automatically in dev by Vite and in Docker by Nginx).
 
 ## Getting Started
 
-### Option 1: Docker Compose
+### Option 1: One-Click Windows Setup (`setup-and-run.bat`)
+
+On Windows 10/11, simply double-click [`setup-and-run.bat`](setup-and-run.bat) (or run it from terminal). It automatically:
+- Creates `server/.env` if missing
+- Detects Docker Desktop or runs locally using **portable user-space PostgreSQL 16** (downloads & initializes without Admin/UAC if PostgreSQL is not running)
+- Installs missing/updated npm dependencies, syncs Prisma schema & seeds the 10 Interview Arena challenges
+- Launches both backend (`4000`) and frontend (`5173`) and opens `http://localhost:5173` automatically
+
+### Option 2: Docker Compose
 
 ```bash
 cp .env.example .env
@@ -236,7 +246,7 @@ docker compose up --build
 - **Backend API:** `http://localhost:4000/api/health`
 - **PostgreSQL:** `localhost:5432`
 
-### Option 2: Local Development Setup
+### Option 3: Manual Local Development Setup
 
 Requires **Node.js >= 20** and **PostgreSQL >= 15**.
 
