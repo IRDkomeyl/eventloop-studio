@@ -1,7 +1,15 @@
-import { Difficulty, Prisma } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 import { prisma } from '../lib/prisma';
 import { AppError } from '../middlewares/errorHandler';
+import { Difficulty } from '../validators/schemas';
+
+const DIFFICULTY_RANK: Record<string, number> = {
+  [Difficulty.EASY]: 0,
+  [Difficulty.MEDIUM]: 1,
+  [Difficulty.HARD]: 2,
+  [Difficulty.MIND_BENDING]: 3,
+};
 
 function isNotFoundError(err: unknown): boolean {
   return (
@@ -53,8 +61,8 @@ export async function listChallenges(
     if (search && search.trim().length > 0) {
       const term = search.trim();
       where.OR = [
-        { title: { contains: term, mode: 'insensitive' } },
-        { description: { contains: term, mode: 'insensitive' } },
+        { title: { contains: term } },
+        { description: { contains: term } },
       ];
     }
 
@@ -72,7 +80,17 @@ export async function listChallenges(
       orderBy,
     });
 
-    const challenges = rows.map((row) => {
+    const sortedRows =
+      sort === 'newest'
+        ? rows
+        : [...rows].sort((a, b) => {
+            const rankA = DIFFICULTY_RANK[a.difficulty] ?? 99;
+            const rankB = DIFFICULTY_RANK[b.difficulty] ?? 99;
+            const diff = sort === 'difficulty_desc' ? rankB - rankA : rankA - rankB;
+            return diff !== 0 ? diff : a.id.localeCompare(b.id);
+          });
+
+    const challenges = sortedRows.map((row) => {
       const expected = Array.isArray(row.expectedOutput)
         ? row.expectedOutput.map((item) => String(item))
         : [];

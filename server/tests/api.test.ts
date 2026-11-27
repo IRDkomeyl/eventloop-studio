@@ -182,6 +182,73 @@ describe('EventLoop Studio API', () => {
       });
     });
 
+    it('GET /api/challenges sorts EASY -> MEDIUM -> HARD -> MIND_BENDING semantically (not alphabetically)', async () => {
+      mockPrisma.challenge.findMany.mockResolvedValue([
+        {
+          id: '11111111-1111-4111-8111-111111111103',
+          title: 'Hard Puzzle',
+          description: 'Hard',
+          code: 'console.log(3);',
+          expectedOutput: ['3'],
+          difficulty: 'HARD',
+          upvotes: 0,
+          solvedCount: 0,
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: '11111111-1111-4111-8111-111111111102',
+          title: 'Medium Puzzle',
+          description: 'Medium',
+          code: 'console.log(2);',
+          expectedOutput: ['2'],
+          difficulty: 'MEDIUM',
+          upvotes: 0,
+          solvedCount: 0,
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: '11111111-1111-4111-8111-111111111104',
+          title: 'Mind Bending Puzzle',
+          description: 'Mind Bending',
+          code: 'console.log(4);',
+          expectedOutput: ['4'],
+          difficulty: 'MIND_BENDING',
+          upvotes: 0,
+          solvedCount: 0,
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: '11111111-1111-4111-8111-111111111101',
+          title: 'Easy Puzzle',
+          description: 'Easy',
+          code: 'console.log(1);',
+          expectedOutput: ['1'],
+          difficulty: 'EASY',
+          upvotes: 0,
+          solvedCount: 0,
+          createdAt: new Date().toISOString(),
+        },
+      ]);
+
+      const ascRes = await request(app).get('/api/challenges?sort=difficulty_asc');
+      expect(ascRes.status).toBe(200);
+      expect(ascRes.body.challenges.map((c: { difficulty: string }) => c.difficulty)).toEqual([
+        'EASY',
+        'MEDIUM',
+        'HARD',
+        'MIND_BENDING',
+      ]);
+
+      const descRes = await request(app).get('/api/challenges?sort=difficulty_desc');
+      expect(descRes.status).toBe(200);
+      expect(descRes.body.challenges.map((c: { difficulty: string }) => c.difficulty)).toEqual([
+        'MIND_BENDING',
+        'HARD',
+        'MEDIUM',
+        'EASY',
+      ]);
+    });
+
     it('POST /api/challenges rejects invalid JS syntax', async () => {
       const res = await request(app)
         .post('/api/challenges')

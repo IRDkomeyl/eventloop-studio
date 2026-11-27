@@ -3,22 +3,15 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
-}
-
-enum Difficulty {
-  EASY
-  MEDIUM
-  HARD
-  MIND_BENDING
 }
 
 model Snippet {
   id         String   @id @default(uuid())
   slug       String   @unique
   title      String
-  code       String   @db.Text
+  code       String
   authorName String   @default("Anonymous")
   views      Int      @default(0)
   forksCount Int      @default(0)
@@ -28,15 +21,15 @@ model Snippet {
 }
 
 model Challenge {
-  id             String     @id @default(uuid())
+  id             String   @id @default(uuid())
   title          String
-  description    String     @db.Text
-  code           String     @db.Text
+  description    String
+  code           String
   expectedOutput Json
-  difficulty     Difficulty @default(MEDIUM)
-  upvotes        Int        @default(0)
-  solvedCount    Int        @default(0)
-  createdAt      DateTime   @default(now())
+  difficulty     String   @default("MEDIUM")
+  upvotes        Int      @default(0)
+  solvedCount    Int      @default(0)
+  createdAt      DateTime @default(now())
 
   @@index([difficulty])
   @@index([upvotes])

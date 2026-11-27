@@ -1,5 +1,6 @@
-import { Difficulty, PrismaClient } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import dotenv from 'dotenv';
+import { Difficulty } from '../src/validators/schemas';
 
 export interface SeedChallenge {
   id: string;

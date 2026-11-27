@@ -117,7 +117,21 @@ export const snippetSlugParamSchema = z.object({
     .regex(/^[a-zA-Z0-9_-]+$/, 'Slug contains invalid characters'),
 });
 
-export const difficultyEnumSchema = z.enum(['EASY', 'MEDIUM', 'HARD', 'MIND_BENDING']);
+export const Difficulty = {
+  EASY: 'EASY',
+  MEDIUM: 'MEDIUM',
+  HARD: 'HARD',
+  MIND_BENDING: 'MIND_BENDING',
+} as const;
+
+export type Difficulty = (typeof Difficulty)[keyof typeof Difficulty];
+
+export const difficultyEnumSchema = z.enum([
+  Difficulty.EASY,
+  Difficulty.MEDIUM,
+  Difficulty.HARD,
+  Difficulty.MIND_BENDING,
+]);
 
 export const listChallengesQuerySchema = z.object({
   difficulty: z

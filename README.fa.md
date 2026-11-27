@@ -1,15 +1,15 @@
 <div align="center">
 
-# EventLoop Studio (استودیو Event Loop)
+# EventLoop Studio — ویژوالایزر Event Loop جاوااسکریپت
 
 **ویژوالایزر تعاملی Event Loop و لایه‌های درونی جاوااسکریپت، سندباکس زنده AST، اشتراک‌گذاری کد و آرنای چالش‌های مصاحبه**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.1-EE684B?style=flat-square)](https://github.com/IRDkomeyl/eventloop-studio/releases/tag/v1.0.1)
+[![Release](https://img.shields.io/badge/Release-v1.0.2-EE684B?style=flat-square)](https://github.com/IRDkomeyl/eventloop-studio/releases/tag/v1.0.2)
 [![License](https://img.shields.io/github/license/IRDkomeyl/eventloop-studio?style=flat-square&color=5C9CFF)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](client/tsconfig.json)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](client/package.json)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](docker-compose.yml)
-[![Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-5C9CFF?style=flat-square)](#تست‌ها-و-بیلد-نهایی)
+[![SQLite](https://img.shields.io/badge/Database-SQLite%20%2B%20Prisma-4169E1?style=flat-square&logo=sqlite&logoColor=white)](server/prisma/schema.prisma)
+[![Tests](https://img.shields.io/badge/Tests-66%2F66%20Passing-5C9CFF?style=flat-square)](#تست‌ها-و-بیلد-نهایی)
 
 [English](README.md) · **فارسی (Persian)**
 
@@ -36,7 +36,7 @@
 | **امنیت اجرای کد کاربر** | محدود یا `eval` ناامن | **پایپ‌لاین ۴ مرحله‌ای Acorn + Astring** با محافظ حلقه بی‌نهایت ۵۰۰ تکراری |
 | **نمایش `async/await` و `for await...of`** | اغلب پشتیبانی نمی‌شود | **تبدیل به Generator و نمایش تعلیق فریم روی `await` و ادامه در صف Microtask** |
 | **تمرین مصاحبه فنی** | فقط تماشا | **آرنای چالش «اول حدس بزن»** (Drag & Drop / خط‌به‌خط + دکمه *«ببین چرا»*) |
-| **ذخیره و فورک کدها** | ندارد یا لینک URL | **ذخیره‌سازی با PostgreSQL + Prisma (`/s/:slug`)** همراه با شمارنده بازدید و فورک |
+| **ذخیره و فورک کدها** | ندارد یا لینک URL | **ذخیره‌سازی سبک با SQLite + Prisma (`/s/:slug`)** همراه با شمارنده بازدید و فورک |
 | **پشتیبانی از زبان فارسی** | فقط انگلیسی | **دوزبانه کامل (`EN` / `فا`) با تایپوگرافی `Doran Pro`، `Vazirmatn` و کدهای `LTR`** |
 
 ---
@@ -106,7 +106,7 @@ User Code
 <div dir="rtl">
 
 - **ویرایشگر CodeMirror 6:** هماهنگ با تم تاریک و روشن، به همراه مودال **AST Inspector** و پریست‌های آماده.
-- **اشتراک‌گذاری و فورک (`/s/:slug`):** ذخیره اسنیپت‌ها در **PostgreSQL** از طریق Prisma و `nanoid` با آمار بازدید و فورک.
+- **اشتراک‌گذاری و فورک (`/s/:slug`):** ذخیره اسنیپت‌ها در دیتابیس سبک **SQLite** از طریق Prisma و `nanoid` با آمار بازدید و فورک.
 
 ---
 
@@ -157,11 +157,10 @@ console.log('5: Script End');
 
 ### روش اول: نصب و اجرای تک‌کلیک در ویندوز (`setup-and-run.bat`)
 
-روی ویندوز ۱۰/۱۱ کافی است فایل [`setup-and-run.bat`](setup-and-run.bat) را اجرا کنید (دبل‌کلیک). این اسکریپت به صورت خودکار:
-- در صورت نبودن، فایل `server/.env` را می‌سازد
-- اگر Docker فعال باشد گزینه Docker را هم نمایش می‌دهد و در حالت لوکال، بدون نیاز به دسترسی Admin/UAC **پستگرس ۱۶ پورتابل** را دانلود، مقداردهی اولیه و روی پورت `5432` روشن می‌کند
-- پکیج‌های `server` و `client` را در صورت نیاز نصب و آپدیت می‌کند، Prisma و ۱۰ چالش آرنا را سید می‌کند
-- سرور بک‌اند (`4000`) و فرانت‌اند (`5173`) را بالا می‌آورد و مرورگر را روی `http://localhost:5173` باز می‌کند
+روی ویندوز ۱۰/۱۱ کافی است فایل [`setup-and-run.bat`](setup-and-run.bat) را اجرا کنید (دبل‌کلیک). با استفاده از **SQLite توکار**، دیگر **هیچ نیازی به دانلود چندصد مگابایتی دیتابیس جداگانه نیست** و اسکریپت به صورت خودکار:
+- در صورت نبودن، فایل `server/.env` را با مسیر `file:./dev.db` می‌سازد
+- پکیج‌های `server` و `client` را در صورت نیاز نصب و آپدیت می‌کند، Prisma و دیتابیس SQLite و ۱۰ چالش آرنا را آماده و سید می‌کند
+- سرور بک‌اند (`4000`) و فرانت‌اند (`5173`) را بالا می‌آورد و مرورگر را روی `http://localhost:5173` باز می‌کند (یا در صورت فعال بودن Docker، امکان انتخاب Docker را هم می‌دهد)
 
 ### روش دوم: Docker Compose
 
@@ -174,15 +173,14 @@ docker compose up --build
 
 <div dir="rtl">
 
-> **نکته امنیتی پروداکشن:** قبل از دیپلوی روی سرور واقعی، حتماً مقادیر `POSTGRES_PASSWORD` و `CORS_ORIGIN` را در `.env` تغییر دهید.
+> **نکته پروداکشن:** قبل از دیپلوی روی سرور واقعی، مقدار `CORS_ORIGIN` را در `.env` روی دامنهٔ اصلی تنظیم کنید. فایل SQLite در ولوم `sqlite_data` نگهداری می‌شود.
 
 - **فرانت‌اند:** `http://localhost:5173`
 - **بک‌اند API:** `http://localhost:4000/api/health`
-- **دیتابیس PostgreSQL:** `localhost:5432`
 
 ### روش سوم: اجرای دستی لوکال (توسعه)
 
-نیازمند **Node.js 20+** و **PostgreSQL 15+**. فایل `server/.env` را از روی [`.env.example`](.env.example) بسازید و دستورهای زیر را اجرا کنید:
+فقط نیازمند **Node.js 20+** است (بدون نیاز به نصب PostgreSQL). فایل `server/.env` را از روی [`.env.example`](.env.example) بسازید و دستورهای زیر را اجرا کنید:
 
 </div>
 
@@ -206,7 +204,7 @@ npm run dev -- --host
 ## تست‌ها و بیلد نهایی
 
 ```bash
-# Server: 18/18 Vitest + Supertest tests & TypeScript build
+# Server: 19/19 Vitest + Supertest tests & TypeScript build
 cd server && npm test && npm run build
 
 # Client: 47/47 Vitest tests (32 AST engine + 15 UI integration) & Vite build

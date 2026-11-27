@@ -1,38 +1,19 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: eventloop-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-eventloop}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eventloop_secret}
-      POSTGRES_DB: ${POSTGRES_DB:-eventloop_studio}
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eventloop} -d ${POSTGRES_DB:-eventloop_studio}"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   server:
     build:
       context: ./server
       dockerfile: Dockerfile
     container_name: eventloop-server
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
       NODE_ENV: production
       PORT: 4000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-eventloop}:${POSTGRES_PASSWORD:-eventloop_secret}@postgres:5432/${POSTGRES_DB:-eventloop_studio}?schema=public
+      DATABASE_URL: ${DATABASE_URL:-file:/app/prisma/data/eventloop.db}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
       RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
       RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-100}
+    volumes:
+      - sqlite_data:/app/prisma/data
     ports:
       - "4000:4000"
     healthcheck:
@@ -56,4 +37,4 @@ services:
       - "5173:80"
 
 volumes:
-  postgres_data:
+  sqlite_data:

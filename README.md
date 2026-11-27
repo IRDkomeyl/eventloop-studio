@@ -1,15 +1,15 @@
 <div align="center">
 
-# EventLoop Studio
+# EventLoop Studio — JavaScript Event Loop Visualizer
 
 **Interactive JavaScript Event Loop Visualizer, Live AST Sandbox, Shareable Snippets & Predict-First Interview Challenge Arena**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.1-EE684B?style=flat-square)](https://github.com/IRDkomeyl/eventloop-studio/releases/tag/v1.0.1)
+[![Release](https://img.shields.io/badge/Release-v1.0.2-EE684B?style=flat-square)](https://github.com/IRDkomeyl/eventloop-studio/releases/tag/v1.0.2)
 [![License](https://img.shields.io/github/license/IRDkomeyl/eventloop-studio?style=flat-square&color=5C9CFF)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](client/tsconfig.json)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](client/package.json)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](docker-compose.yml)
-[![Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-5C9CFF?style=flat-square)](#tests--production-builds)
+[![SQLite](https://img.shields.io/badge/Database-SQLite%20%2B%20Prisma-4169E1?style=flat-square&logo=sqlite&logoColor=white)](server/prisma/schema.prisma)
+[![Tests](https://img.shields.io/badge/Tests-66%2F66%20Passing-5C9CFF?style=flat-square)](#tests--production-builds)
 
 **English** · [فارسی (Persian)](README.fa.md)
 
@@ -21,7 +21,7 @@
 
 **EventLoop Studio** is an open-source, full-stack **JavaScript Event Loop & Runtime Visualizer** built for developers who want to *see* how JavaScript actually executes under the hood — from the **Call Stack**, **Web APIs**, **Microtask Queue (`Promise.then`, `queueMicrotask`)**, and **Macrotask Queue (`setTimeout`)** to **Closures**, **Hoisting**, **Execution Contexts**, **Prototypal Inheritance**, and **Garbage Collection**.
 
-Designed for both learners building mental models from zero (with plain-language everyday analogies) and engineers preparing for senior JavaScript interviews, it pairs **19 interactive concept visualizers** with an isolated **Acorn / Astring AST simulation engine**, **PostgreSQL-backed snippet sharing**, a **Predict-First Challenge Arena**, **Dark & Light** studio themes, and instant **English (`LTR`) / Persian (`RTL`)** switching.
+Designed for both learners building mental models from zero (with plain-language everyday analogies) and engineers preparing for senior JavaScript interviews, it pairs **19 interactive concept visualizers** with an isolated **Acorn / Astring AST simulation engine**, **zero-setup SQLite + Prisma snippet sharing**, a **Predict-First Challenge Arena**, **Dark & Light** studio themes, and instant **English (`LTR`) / Persian (`RTL`)** switching.
 
 ---
 
@@ -36,7 +36,7 @@ Most JavaScript visualizers only animate `setTimeout` and `Promise` boxes. **Eve
 | **Safe Custom Code Execution** | Limited or raw `eval` | **4-stage Acorn + Astring AST sandbox** with 500-iteration infinite loop guard |
 | **`async/await` & `for await...of` Visualization** | Often unsupported | **Generator-lowered frame suspension & Microtask resumption** |
 | **Interview Output Prediction** | Passive watching | **Predict-First Challenge Arena** (Drag & Drop / Line-by-Line + *"Visualize Why"*) |
-| **Shareable & Forkable Snippets** | URL hash or none | **PostgreSQL + Prisma `/s/:slug` persistence** with view & fork counters |
+| **Shareable & Forkable Snippets** | URL hash or none | **Embedded SQLite + Prisma `/s/:slug` persistence** (zero heavy DB install) |
 | **Bilingual & RTL Support** | English only | **Full English (`LTR`) & Persian (`RTL`)** with `Doran Pro`, `Vazirmatn` & `JetBrains Mono` |
 
 ---
@@ -103,7 +103,7 @@ User Code
 ```
 
 - **CodeMirror 6 Editor:** Synchronized syntax palettes for both themes, curated presets, and an **AST Inspector** modal.
-- **Persistent Snippet Sharing & Forking (`/s/:slug`):** Backed by PostgreSQL + Prisma (`nanoid` slugs) with view and fork counters.
+- **Persistent Snippet Sharing & Forking (`/s/:slug`):** Backed by embedded **SQLite + Prisma** (`nanoid` slugs) with view and fork counters.
 
 ---
 
@@ -165,7 +165,7 @@ console.log('5: Script End');
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend (`client/`)** | React 18, TypeScript, Vite 6, Tailwind CSS 3, Framer Motion, Lenis, React Router 6, CodeMirror 6, Acorn + `acorn-walk` + `astring`, Lucide Icons, Vitest + Testing Library |
-| **Backend (`server/`)** | Node.js, Express 4, TypeScript, Prisma 6, PostgreSQL 16, Zod, Helmet, CORS, `express-rate-limit`, `nanoid`, Vitest + Supertest |
+| **Backend (`server/`)** | Node.js, Express 4, TypeScript, Prisma 6, SQLite (zero-install embedded DB), Zod, Helmet, CORS, `express-rate-limit`, `nanoid`, Vitest + Supertest |
 | **Infrastructure** | Multi-stage Dockerfiles (`server/Dockerfile`, `client/Dockerfile`), Nginx reverse proxy (`client/nginx.conf`), `docker-compose.yml` |
 
 ---
@@ -187,16 +187,16 @@ eventloop-studio/
 │   │   └── utils/formatters.ts    # Locale-aware index/digit formatting
 │   └── tests/                     # engine.test.ts (32) + ui.test.tsx (15)
 ├── server/
-│   ├── prisma/                    # schema.prisma (Snippet, Challenge) & seed.ts (10 challenges)
+│   ├── prisma/                    # schema.prisma (SQLite Snippet, Challenge) & seed.ts (10 challenges)
 │   ├── src/
 │   │   ├── controllers/           # snippetController.ts, challengeController.ts
 │   │   ├── middlewares/           # validate.ts, rateLimiter.ts, errorHandler.ts
 │   │   ├── routes/                # /api/health, /api/snippets, /api/challenges
 │   │   └── validators/schemas.ts  # Zod request & query validation schemas
-│   └── tests/                     # api.test.ts (18)
+│   └── tests/                     # api.test.ts (19)
 ├── .env.example                   # Environment variable template
 ├── .gitattributes                 # Cross-platform line ending rules (CRLF for .bat)
-├── docker-compose.yml             # Postgres 16 + Express API + Nginx client
+├── docker-compose.yml             # Express API (with persistent SQLite volume) + Nginx client
 ├── LICENSE                        # Apache License 2.0
 ├── NOTICE                         # Copyright & attribution notice
 ├── README.md                      # English documentation
@@ -227,11 +227,10 @@ Base path: `/api` (proxied automatically in dev by Vite and in Docker by Nginx).
 
 ### Option 1: One-Click Windows Setup (`setup-and-run.bat`)
 
-On Windows 10/11, simply double-click [`setup-and-run.bat`](setup-and-run.bat) (or run it from terminal). It automatically:
-- Creates `server/.env` if missing
-- Detects Docker Desktop or runs locally using **portable user-space PostgreSQL 16** (downloads & initializes without Admin/UAC if PostgreSQL is not running)
-- Installs missing/updated npm dependencies, syncs Prisma schema & seeds the 10 Interview Arena challenges
-- Launches both backend (`4000`) and frontend (`5173`) and opens `http://localhost:5173` automatically
+On Windows 10/11, simply double-click [`setup-and-run.bat`](setup-and-run.bat) (or run it from terminal). With embedded **SQLite**, there is **zero heavy external database download** — it automatically:
+- Creates `server/.env` (`DATABASE_URL="file:./dev.db"`) if missing
+- Installs missing/updated npm dependencies, generates Prisma client, pushes schema to `server/prisma/dev.db` & seeds the 10 Interview Arena challenges
+- Launches both backend (`4000`) and frontend (`5173`) and opens `http://localhost:5173` automatically (or uses Docker Compose if Docker Desktop is active and chosen)
 
 ### Option 2: Docker Compose
 
@@ -240,18 +239,17 @@ cp .env.example .env
 docker compose up --build
 ```
 
-> **Production note:** Before deploying beyond `localhost`, override `POSTGRES_PASSWORD` and `CORS_ORIGIN` in `.env` instead of relying on local development defaults in `docker-compose.yml`.
+> **Production note:** Before deploying beyond `localhost`, set `CORS_ORIGIN` in `.env` to your public frontend origin. SQLite persists inside the `sqlite_data` Docker volume.
 
 - **Frontend:** `http://localhost:5173`
 - **Backend API:** `http://localhost:4000/api/health`
-- **PostgreSQL:** `localhost:5432`
 
 ### Option 3: Manual Local Development Setup
 
-Requires **Node.js >= 20** and **PostgreSQL >= 15**.
+Requires only **Node.js >= 20** (no external database installation required).
 
 1. **Configure environment:**
-   Create `server/.env` from `.env.example` (pointing `DATABASE_URL` to your PostgreSQL `eventloop_studio` database).
+   Create `server/.env` from `.env.example` (`DATABASE_URL="file:./dev.db"`).
 2. **Start the backend (`server/`):**
    ```bash
    cd server
@@ -274,7 +272,7 @@ Requires **Node.js >= 20** and **PostgreSQL >= 15**.
 ## Tests & Production Builds
 
 ```bash
-# Backend: 18/18 Vitest + Supertest tests & TypeScript build
+# Backend: 19/19 Vitest + Supertest tests & TypeScript build
 cd server && npm test && npm run build
 
 # Frontend: 47/47 Vitest tests (32 AST engine + 15 UI integration) & Vite production build

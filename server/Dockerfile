@@ -25,10 +25,10 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY prisma ./prisma
-RUN npx prisma generate
+RUN mkdir -p /app/prisma/data && npx prisma generate
 
 COPY --from=builder /app/dist ./dist
 
 EXPOSE 4000
 
-CMD ["sh", "-c", "npx prisma db push --skip-generate && node dist/prisma/seed.js && node dist/src/index.js"]
+CMD ["sh", "-c", "mkdir -p /app/prisma/data && npx prisma db push --skip-generate && node dist/prisma/seed.js && node dist/src/index.js"]
