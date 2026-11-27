@@ -9,11 +9,11 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](client/tsconfig.json)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](client/package.json)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white)](docker-compose.yml)
-[![Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-5C9CFF?style=flat-square)](#تستها-و-بیلد-نهایی)
+[![Tests](https://img.shields.io/badge/Tests-65%2F65%20Passing-5C9CFF?style=flat-square)](#تست‌ها-و-بیلد-نهایی)
 
 [English](README.md) · **فارسی (Persian)**
 
-[امکانات](#امکانات-کلیدی) · [۱۹ مبحث جاوااسکریپت](#۱-۱۹-مبحث-تعاملی-جاوااسکریپت-topictopicslug) · [مثال عملی Event Loop](#یک-پازل-واقعی-event-loop-را-تست-کنید) · [معماری موتور AST](#۳-موتور-شبیهساز-زنده-ast-و-سندباکس-sandbox-sslug) · [شروع سریع](#نحوه-اجرا-و-نصب)
+[امکانات](#امکانات-کلیدی) · [۱۹ مبحث جاوااسکریپت](#۱-۱۹-مبحث-تعاملی-جاوااسکریپت-topictopicslug) · [مثال عملی Event Loop](#۴-یک-پازل-واقعی-event-loop-را-تست-کنید) · [معماری موتور AST](#۳-موتور-شبیه‌ساز-زنده-ast-و-سندباکس-sandbox-و-sslug) · [شروع سریع](#نحوه-اجرا-و-نصب)
 
 </div>
 

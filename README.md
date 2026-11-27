@@ -13,7 +13,7 @@
 
 **English** · [فارسی (Persian)](README.fa.md)
 
-[Features](#core-capabilities) · [19 JS Concepts](#1-19-interactive-javascript-concept-visualizers-topictopicslug) · [Live Example](#try-tracing-this-event-loop-puzzle) · [AST Architecture](#3-live-ast-simulation-engine--shareable-sandbox-sandbox-sslug) · [Quick Start](#getting-started) · [FAQ](#frequently-asked-questions)
+[Features](#core-capabilities) · [19 JS Concepts](#1-19-interactive-javascript-concept-visualizers-topictopicslug) · [Live Example](#4-try-tracing-this-event-loop-puzzle) · [AST Architecture](#3-live-ast-simulation-engine--shareable-sandbox-sandbox-sslug) · [Quick Start](#getting-started) · [FAQ](#frequently-asked-questions)
 
 </div>
 
