@@ -4,7 +4,7 @@
 
 **ویژوالایزر تعاملی Event Loop و لایه‌های درونی جاوااسکریپت، سندباکس زنده AST، اشتراک‌گذاری کد و آرنای چالش‌های مصاحبه**
 
-[![Release](https://img.shields.io/github/v/release/IRDkomeyl/eventloop-studio?style=flat-square&color=EE684B)](https://github.com/IRDkomeyl/eventloop-studio/releases)
+[![Release](https://img.shields.io/badge/Release-v1.0.1-EE684B?style=flat-square)](https://github.com/IRDkomeyl/eventloop-studio/releases/tag/v1.0.1)
 [![License](https://img.shields.io/github/license/IRDkomeyl/eventloop-studio?style=flat-square&color=5C9CFF)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](client/tsconfig.json)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](client/package.json)
