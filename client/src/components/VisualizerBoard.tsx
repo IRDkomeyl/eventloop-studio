@@ -9,11 +9,11 @@ import {
   Timer,
 } from 'lucide-react';
 import type { SimulationError, SimulationStep } from '../engine';
-import { localizeEngineExplanation } from '../engine/localizeTrace';
+import { localizeEngineExplanation, localizeSimulationError } from '../engine/localizeTrace';
 import { useI18n } from '../context/I18nContext';
 import { formatIndex } from '../utils/formatters';
 import { EventLoopGear } from './EventLoopGear';
-import { ExplanationBanner } from './visualizers/StudioPanel';
+import { ExplanationBanner, FormattedProse } from './visualizers/StudioPanel';
 
 interface VisualizerBoardProps {
   step: SimulationStep | null;
@@ -45,9 +45,8 @@ export function VisualizerBoard({
   const stackTopFirst = [...callStack].reverse();
   const localizedExplanation = step
     ? localizeEngineExplanation(step.explanation, lang)
-    : lang === 'fa'
-      ? 'دکمه «اجرا و ساخت Trace» رو بزن تا کد با AST تحلیل بشه و قدم‌به‌قدم توی صف‌ها بچرخه.'
-      : 'Click "Run / Build Trace" to parse the AST and step through Call Stack, Web APIs, Microtasks, and Macrotasks.';
+    : t.playgroundIdleHint;
+  const localizedError = error ? localizeSimulationError(error, lang) : null;
 
   return (
     <div className="studio-scroll flex h-full flex-col gap-3 overflow-y-auto p-3 sm:p-3.5">
@@ -101,23 +100,26 @@ export function VisualizerBoard({
           />
         </div>
 
-        {error && (
+        {localizedError && (
           <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-accent/45 bg-accent/12 px-3 py-2.5 text-start text-xs text-ink">
             <AlertOctagon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div className="min-w-0">
-              <div className="font-semibold uppercase tracking-wide text-accent">
-                {error.type === 'guard'
-                  ? 'Safety Guard Halted Execution'
-                  : error.type === 'syntax'
-                    ? 'JavaScript Syntax Error'
-                    : error.type === 'security'
-                      ? 'Sandbox Security Policy'
-                      : 'Runtime Error'}
-                {error.line ? ` (Line ${error.line})` : ''}
+              <div
+                className={`font-semibold text-accent ${
+                  lang === 'en' ? 'uppercase tracking-wide' : ''
+                }`}
+              >
+                {localizedError.title}
               </div>
-              <p dir="ltr" className="mt-0.5 font-mono text-[11px] text-inkmuted">
-                {error.message}
-              </p>
+              {lang === 'en' ? (
+                <p dir="ltr" className="mt-0.5 font-mono text-[11px] text-inkmuted">
+                  {localizedError.message}
+                </p>
+              ) : (
+                <p className="mt-1 text-[11.5px] leading-[1.85] text-inkmuted">
+                  <FormattedProse text={localizedError.message} />
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -149,7 +151,7 @@ export function VisualizerBoard({
               </span>
             </header>
 
-            <div className="relative flex flex-1 flex-col gap-2 p-3">
+            <div className="studio-scroll relative flex max-h-[260px] flex-1 flex-col gap-2 overflow-y-auto p-3">
               <AnimatePresence mode="popLayout">
                 {stackTopFirst.length === 0 ? (
                   <motion.div
@@ -219,7 +221,7 @@ export function VisualizerBoard({
               </span>
             </header>
 
-            <div className="relative flex flex-1 flex-col gap-2 p-3">
+            <div className="studio-scroll relative flex max-h-[260px] flex-1 flex-col gap-2 overflow-y-auto p-3">
               <AnimatePresence mode="popLayout">
                 {webApis.length === 0 ? (
                   <motion.div
@@ -287,7 +289,7 @@ export function VisualizerBoard({
               </span>
             </header>
 
-            <div className="relative flex flex-1 flex-col gap-2 p-3">
+            <div className="studio-scroll relative flex max-h-[260px] flex-1 flex-col gap-2 overflow-y-auto p-3">
               <AnimatePresence mode="popLayout">
                 {microtaskQueue.length === 0 ? (
                   <motion.div
@@ -353,7 +355,7 @@ export function VisualizerBoard({
               </span>
             </header>
 
-            <div className="relative flex flex-1 flex-col gap-2 p-3">
+            <div className="studio-scroll relative flex max-h-[260px] flex-1 flex-col gap-2 overflow-y-auto p-3">
               <AnimatePresence mode="popLayout">
                 {macrotaskQueue.length === 0 ? (
                   <motion.div

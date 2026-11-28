@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, Info, XCircle } from 'lucide-react';
 import type { ConsoleEntry } from '../engine';
 import { useI18n } from '../context/I18nContext';
+import { formatIndex } from '../utils/formatters';
 
 interface ConsolePanelProps {
   logs: ConsoleEntry[];
@@ -9,7 +10,7 @@ interface ConsolePanelProps {
 }
 
 export function ConsolePanel({ logs }: ConsolePanelProps) {
-  const { dir, isRtl, t } = useI18n();
+  const { dir, isRtl, lang, t } = useI18n();
 
   return (
     <div className="flex h-full flex-col bg-codebg">
@@ -27,10 +28,13 @@ export function ConsolePanel({ logs }: ConsolePanelProps) {
           </span>
         </div>
         <span
-          dir="ltr"
-          className="rounded-md border studio-border bg-surface px-1.5 py-0.5 font-mono text-[10px] text-inkmuted"
+          dir={isRtl ? undefined : 'ltr'}
+          className={`rounded-md border studio-border bg-surface px-1.5 py-0.5 text-[10px] text-inkmuted ${
+            isRtl ? 'font-persian' : 'font-mono'
+          }`}
         >
-          {logs.length} {logs.length === 1 ? 'line' : 'lines'}
+          {formatIndex(logs.length, lang)}{' '}
+          {logs.length === 1 ? t.consoleLineSingular : t.consoleLinePlural}
         </span>
       </div>
 

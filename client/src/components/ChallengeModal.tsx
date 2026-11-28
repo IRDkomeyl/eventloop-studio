@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { api, type ChallengeDTO, type VerifyChallengeResponse } from '../services/api';
 import { useI18n } from '../context/I18nContext';
+import { localizeChallenge } from '../data/challengeTranslations';
 import { formatIndex } from '../utils/formatters';
 import { Editor } from './Editor';
 import { LevelPips } from './StudioLogos';
@@ -74,6 +75,8 @@ export function ChallengeModal({
   }, [challenge, submitting, onClose]);
 
   if (!challenge) return null;
+
+  const display = localizeChallenge(challenge, lang);
 
   const moveItem = (index: number, direction: -1 | 1) => {
     const target = index + direction;
@@ -142,15 +145,15 @@ export function ChallengeModal({
                 level={challenge.difficulty}
                 label={t.difficultyArena[challenge.difficulty]}
               />
-              <h2 dir="auto" className="font-display text-sm font-bold text-ink sm:text-base">{challenge.title}</h2>
+              <h2 dir="auto" className="font-display text-sm font-bold text-ink sm:text-base">{display.title}</h2>
             </div>
-            <p dir="auto" className="mt-1 text-xs text-inkmuted">{challenge.description}</p>
+            <p dir="auto" className="mt-1 text-xs text-inkmuted">{display.description}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-inkmuted transition hover:bg-elevated hover:text-ink"
-            aria-label="Close challenge modal"
+            aria-label={t.closeChallengeAria}
           >
             <X className="h-4 w-4" />
           </button>

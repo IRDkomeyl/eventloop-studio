@@ -92,6 +92,14 @@ function getStaticMemberName(node: acorn.MemberExpression): string | null {
   ) {
     return node.property.value;
   }
+  if (
+    node.computed &&
+    node.property.type === 'TemplateLiteral' &&
+    node.property.expressions.length === 0 &&
+    node.property.quasis.length === 1
+  ) {
+    return node.property.quasis[0].value.cooked ?? node.property.quasis[0].value.raw;
+  }
   return null;
 }
 

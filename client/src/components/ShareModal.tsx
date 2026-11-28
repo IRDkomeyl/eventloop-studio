@@ -123,7 +123,7 @@ export function ShareModal({
             type="button"
             onClick={onClose}
             className="rounded-lg p-1 text-inkmuted transition hover:bg-elevated hover:text-ink"
-            aria-label="Close modal"
+            aria-label={t.closeModalAria}
           >
             <X className="h-4 w-4" />
           </button>

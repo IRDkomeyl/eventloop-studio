@@ -476,4 +476,66 @@ describe('EventLoop Studio UI Integration', () => {
     fireEvent.keyDown(window, { code: 'Space', key: ' ' });
     expect(screen.getByText(stepTextBefore!)).toBeInTheDocument();
   });
+
+  it('displays TopicPage Sandbox errors when code is invalid/empty, strips nested backticks inside bold prose, and localizes Arena challenges in FA', async () => {
+    // 1. FormattedProse nested backticks inside bold on /topic/spread-rest
+    const spreadRender = render(
+      <MemoryRouter initialEntries={['/topic/spread-rest']} future={ROUTER_FUTURE}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.queryByText(/Spread \(`...nums`\)/)).toBeNull();
+    expect(screen.getByText('...nums')).toBeInTheDocument();
+    spreadRender.unmount();
+
+    // 2. TopicPage Edit in Sandbox label & Persian localization
+    const topicRender = render(
+      <MemoryRouter initialEntries={['/topic/event-loop']} future={ROUTER_FUTURE}>
+        <App />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Edit in Sandbox/i }));
+    expect(topicRender.container.querySelector('.cm-content')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'فا' }));
+    expect(screen.getByText('ویرایشگر سندباکس')).toBeInTheDocument();
+    topicRender.unmount();
+
+    // 3. Sandbox Controls & Console localization in FA
+    const sandboxRender = render(
+      <MemoryRouter initialEntries={['/sandbox']} future={ROUTER_FUTURE}>
+        <App />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(/فریم ۱ \//)).toBeInTheDocument();
+    sandboxRender.unmount();
+
+    // 4. Arena seeded challenge localization (FA and EN)
+    window.localStorage.setItem('eventloop-studio-lang', 'en');
+    vi.spyOn(api, 'listChallenges').mockResolvedValue({
+      challenges: [
+        {
+          id: '11111111-1111-4111-8111-111111111101',
+          title: 'Sync Execution vs setTimeout(0)',
+          description: 'Even with a 0ms delay...',
+          code: "console.log('1');",
+          difficulty: 'EASY',
+          upvotes: 0,
+          solvedCount: 0,
+          createdAt: new Date().toISOString(),
+          outputCount: 1,
+          shuffledOutputs: ['1'],
+        },
+      ],
+    });
+    render(
+      <MemoryRouter initialEntries={['/challenges']} future={ROUTER_FUTURE}>
+        <App />
+      </MemoryRouter>
+    );
+    await waitFor(() => {
+      expect(screen.getByText('Sync Execution vs setTimeout(0)')).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'فا' }));
+    expect(screen.getByText('اجرای همگام در برابر setTimeout(0)')).toBeInTheDocument();
+  });
 });

@@ -58,31 +58,37 @@ export function StudioPanel({
   );
 }
 
+function renderInlineCode(text: string, keyPrefix: string) {
+  return text.split(/(`[^`]+`)/g).map((seg, i) => {
+    if (seg.startsWith('`') && seg.endsWith('`') && seg.length >= 2) {
+      return (
+        <code
+          key={`${keyPrefix}-${i}`}
+          dir="ltr"
+          className="mx-0.5 my-0.5 inline-block rounded border studio-border bg-elevated px-1.5 py-0.5 font-mono text-[0.88em] font-medium leading-tight text-accent"
+        >
+          {seg.slice(1, -1)}
+        </code>
+      );
+    }
+    return <span key={`${keyPrefix}-${i}`}>{seg}</span>;
+  });
+}
+
 export function FormattedProse({ text }: { text: string }) {
-  const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
 
   return (
     <>
       {parts.map((part, idx) => {
-        if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
-          return (
-            <code
-              key={idx}
-              dir="ltr"
-              className="mx-0.5 my-0.5 inline-block rounded border studio-border bg-elevated px-1.5 py-0.5 font-mono text-[0.88em] font-medium leading-tight text-accent"
-            >
-              {part.slice(1, -1)}
-            </code>
-          );
-        }
         if (part.startsWith('**') && part.endsWith('**') && part.length >= 4) {
           return (
             <strong key={idx} className="font-semibold text-ink">
-              {part.slice(2, -2)}
+              {renderInlineCode(part.slice(2, -2), `b-${idx}`)}
             </strong>
           );
         }
-        return <span key={idx}>{part}</span>;
+        return <span key={idx}>{renderInlineCode(part, `p-${idx}`)}</span>;
       })}
     </>
   );

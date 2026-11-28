@@ -1,4 +1,5 @@
 import type { Language } from '../data/uiStrings';
+import type { SimulationError } from './types';
 
 /**
  * Translates deterministic AST engine explanations into warm, approachable Persian
@@ -134,4 +135,115 @@ export function localizeEngineExplanation(explanation: string, lang: Language): 
   }
 
   return explanation;
+}
+
+/**
+ * Localizes AST parser, security policy, safety guard, and runtime errors for EN/FA.
+ */
+export function localizeSimulationError(
+  error: SimulationError,
+  lang: Language
+): { title: string; message: string } {
+  if (lang === 'en') {
+    const titleBase =
+      error.type === 'guard'
+        ? 'Safety Guard Halted Execution'
+        : error.type === 'syntax'
+          ? 'JavaScript Syntax Error'
+          : error.type === 'security'
+            ? 'Sandbox Security Policy'
+            : 'Runtime Error';
+    return {
+      title: `${titleBase}${error.line ? ` (Line ${error.line})` : ''}`,
+      message: error.message,
+    };
+  }
+
+  const titleBaseFa =
+    error.type === 'guard'
+      ? 'توقف خودکار توسط محافظ ایمنی'
+      : error.type === 'syntax'
+        ? 'خطای نگارشی جاوااسکریپت'
+        : error.type === 'security'
+          ? 'محدودیت امنیتی سندباکس'
+          : 'خطای زمان اجرا';
+  const title = `${titleBaseFa}${error.line ? ` (خط ${error.line})` : ''}`;
+
+  const msg = error.message;
+  if (msg === 'Editor is empty. Write some JavaScript to simulate.') {
+    return {
+      title,
+      message: 'ادیتور خالیه! یه تکه کد جاوااسکریپت بنویس تا بتونیم شبیه‌سازیش کنیم.',
+    };
+  }
+  if (msg === 'Syntax error while parsing JavaScript.') {
+    return { title, message: 'توی نوشتن ساختار کد جاوااسکریپت خطای نگارشی هست.' };
+  }
+  if (msg === 'The "with" statement is disallowed in strict sandbox mode.') {
+    return { title, message: 'دستور `with` در حالت ایزوله و Strict سندباکس مجاز نیست.' };
+  }
+  if (msg === 'Dynamic import() expressions are blocked inside the sandbox.') {
+    return { title, message: 'بارگذاری پویا با `import()` داخل سندباکس بسته شده است.' };
+  }
+  if (msg === 'Async generator functions (async function*) are not supported in the simulator.') {
+    return { title, message: 'توابع `async function*` فعلاً توی شبیه‌ساز پشتیبانی نمیشن.' };
+  }
+  if (msg === 'Dynamic constructor code-generation escapes are disabled in the sandbox.') {
+    return { title, message: 'ساخت کد پویا از طریق `.constructor` توی سندباکس مسدود شده است.' };
+  }
+  if (msg === 'Simulation aborted by safety guard.') {
+    return { title, message: 'اجرای کد توسط محافظ ایمنی سندباکس متوقف شد.' };
+  }
+
+  let match = msg.match(/^Reserved runtime prefix "(.+?)" is not permitted in user code\.$/);
+  if (match) {
+    return { title, message: `پیشوند رزرو‌شده موتور (\`${match[1]}\`) توی کد کاربر مجاز نیست.` };
+  }
+
+  match = msg.match(/^Shadowing or binding "(.+?)" is disabled in the sandbox\.$/);
+  if (match) {
+    return { title, message: `تعریف یا بازنویسی \`${match[1]}\` توی سندباکس مجاز نیست.` };
+  }
+
+  match = msg.match(/^Access to "(.+?)" is disabled in the sandbox\.$/);
+  if (match) {
+    return { title, message: `دسترسی به \`${match[1]}\` به دلایل امنیتی توی سندباکس بسته شده است.` };
+  }
+
+  match = msg.match(/^Infinite Loop Guard triggered at line (\d+): loop exceeded (\d+) iterations\.$/);
+  if (match) {
+    return {
+      title,
+      message: `محافظ حلقه بی‌نهایت در خط ${match[1]} فعال شد: حلقه از ${match[2]} دور بیشتر چرخید و متوقف شد.`,
+    };
+  }
+
+  match = msg.match(
+    /^Maximum call stack depth \((\d+)\) exceeded (?:while calling|in async) (.+?) at line (\d+)\.$/
+  );
+  if (match) {
+    return {
+      title,
+      message: `سقف مجاز پشته (${match[1]} فریم) هنگام اجرای \`${match[2]}\` در خط ${match[3]} پر شد (احتمال بازگشت بی‌نهایت).`,
+    };
+  }
+
+  match = msg.match(/^Execution halted: simulation exceeded (\d+) steps.*$/);
+  if (match) {
+    return {
+      title,
+      message: `اجرا متوقف شد: شبیه‌سازی از سقف ${match[1]} مرحله گذشت (احتمال حلقه بی‌نهایت میکروتسک یا بازگشت).`,
+    };
+  }
+
+  match = msg.match(/^(AST instrumentation failed|Compilation error): ([\s\S]+)$/);
+  if (match) {
+    return { title, message: `خطای آماده‌سازی کد: ${match[2]}` };
+  }
+
+  if (error.type === 'syntax') {
+    return { title, message: `خطای نحوی (Syntax): ${msg}` };
+  }
+
+  return { title, message: msg };
 }

@@ -76,6 +76,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
 
   const [sandboxOpen, setSandboxOpen] = useState(false);
   const [sandboxCode, setSandboxCode] = useState('');
+  const [sandboxLastRunCode, setSandboxLastRunCode] = useState('');
   const [sandboxSim, setSandboxSim] = useState<SimulationResult | null>(null);
   const [deepDiveTab, setDeepDiveTab] = useState<'mechanics' | 'mistakes' | 'qa'>('mechanics');
   const [openQaIdx, setOpenQaIdx] = useState<number | null>(0);
@@ -127,6 +128,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
 
   const handleOpenSandbox = useCallback(() => {
     setSandboxCode(activePreset.code);
+    setSandboxLastRunCode(activePreset.code);
     setSandboxSim(runSimulation(activePreset.code));
     setSandboxOpen(true);
     setStepIndex(0);
@@ -135,6 +137,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
 
   const handleRunSandbox = useCallback(() => {
     const res = runSimulation(sandboxCode);
+    setSandboxLastRunCode(sandboxCode);
     setSandboxSim(res);
     setStepIndex(0);
     setIsPlaying(res.steps.length > 1);
@@ -205,7 +208,19 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
       : null;
 
   const renderVisualStage = () => {
-    if (!currentStep) return null;
+    if (!currentStep) {
+      if (topic.supportsSandbox && (sandboxOpen || activeSim?.error)) {
+        return (
+          <VisualizerBoard
+            step={null}
+            error={activeSim?.error ?? null}
+            totalSteps={0}
+            compactHeader={true}
+          />
+        );
+      }
+      return null;
+    }
     const v = currentStep.visual;
 
     switch (v.kind) {
@@ -382,6 +397,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
                   type="button"
                   onClick={() => {
                     setSandboxCode(activePreset.code);
+                    setSandboxLastRunCode(activePreset.code);
                     setSandboxSim(runSimulation(activePreset.code));
                     setStepIndex(0);
                     setIsPlaying(false);
@@ -451,7 +467,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
                 setIsPlaying(false);
                 setStepIndex(Number(e.target.value));
               }}
-              aria-label="Step progress slider"
+              aria-label={t.stepProgressAria}
               className="studio-scrubber h-1.5 w-24 cursor-pointer appearance-none rounded-lg bg-elevated sm:w-40"
             />
 
@@ -463,7 +479,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
                   setStepIndex(0);
                 }}
                 disabled={clampedIdx === 0}
-                aria-label="Reset"
+                aria-label={lang === 'en' ? 'Reset' : t.resetStep}
                 title={t.resetStep}
                 className="flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-elevated text-inkmuted transition hover:text-ink disabled:opacity-40"
               >
@@ -477,7 +493,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
                   setStepIndex((p) => Math.max(0, p - 1));
                 }}
                 disabled={clampedIdx <= 0}
-                aria-label="Step Back"
+                aria-label={lang === 'en' ? 'Step Back' : t.stepBack}
                 title={t.stepBack}
                 className="flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-elevated text-inkmuted transition hover:text-ink disabled:opacity-40"
               >
@@ -510,7 +526,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
                   setStepIndex((p) => Math.min(totalSteps - 1, p + 1));
                 }}
                 disabled={clampedIdx >= totalSteps - 1}
-                aria-label="Step Forward"
+                aria-label={lang === 'en' ? 'Step Forward' : t.stepForward}
                 title={t.stepForward}
                 className="flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-elevated text-inkmuted transition hover:text-ink disabled:opacity-40"
               >
@@ -519,7 +535,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
 
               <StudioSelect
                 value={speedMultiplier}
-                ariaLabel="Playback speed"
+                ariaLabel={t.animSpeedAria}
                 size="sm"
                 align="end"
                 icon={<Gauge className="h-3.5 w-3.5" />}
@@ -545,7 +561,18 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
           {/* Start Pane (5 cols): Source Code / Sandbox + Console Stream */}
           <div className="min-w-0 space-y-4 lg:sticky lg:top-20 lg:col-span-5">
             {sandboxOpen ? (
-              <StudioPanel title="SANDBOX EDITOR" tone="amber" bodyClassName="p-0">
+              <StudioPanel
+                title={t.sandboxEditorHeader}
+                tone="amber"
+                rightSlot={
+                  sandboxCode !== sandboxLastRunCode ? (
+                    <span className="rounded-full border border-ochre/40 bg-ochre/12 px-2 py-0.5 text-[10px] text-ochre">
+                      {t.modifiedBadge}
+                    </span>
+                  ) : undefined
+                }
+                bodyClassName="p-0"
+              >
                 <div className="h-64 sm:h-72">
                   <Editor
                     value={sandboxCode}
@@ -655,7 +682,7 @@ export function TopicPage({ slug, onNavigate }: TopicPageProps) {
         </div>
 
         {/* Tabbed Deep Dive Educational Section */}
-        <section id="theory" className="mt-10 border-t studio-border pt-8 text-start">
+        <section id="theory" className="mt-10 scroll-mt-20 border-t studio-border pt-8 text-start">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-display text-base font-bold text-ink">
               <Sparkles className="h-4 w-4 text-accent" />

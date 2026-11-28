@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)](client/tsconfig.json)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](client/package.json)
 [![SQLite](https://img.shields.io/badge/Database-SQLite%20%2B%20Prisma-4169E1?style=flat-square&logo=sqlite&logoColor=white)](server/prisma/schema.prisma)
-[![Tests](https://img.shields.io/badge/Tests-66%2F66%20Passing-5C9CFF?style=flat-square)](#tests--production-builds)
+[![Tests](https://img.shields.io/badge/Tests-68%2F68%20Passing-5C9CFF?style=flat-square)](#tests--production-builds)
 
 **English** · [فارسی (Persian)](README.fa.md)
 
@@ -275,7 +275,7 @@ Requires only **Node.js >= 20** (no external database installation required).
 # Backend: 19/19 Vitest + Supertest tests & TypeScript build
 cd server && npm test && npm run build
 
-# Frontend: 47/47 Vitest tests (32 AST engine + 15 UI integration) & Vite production build
+# Frontend: 49/49 Vitest tests (33 AST engine + 16 UI integration) & Vite production build
 cd client && npm test && npm run build
 ```
 

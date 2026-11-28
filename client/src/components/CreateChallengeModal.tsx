@@ -26,7 +26,7 @@ export function CreateChallengeModal({
   onClose,
   onCreated,
 }: CreateChallengeModalProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('MEDIUM');
@@ -68,7 +68,7 @@ export function CreateChallengeModal({
     const last = sim.steps[sim.steps.length - 1];
     const logs = last?.consoleLogs.map((l) => l.message) ?? [];
     if (logs.length === 0) {
-      setError('Challenge code produced no console output.');
+      setError(t.noConsoleForChallengeErr);
       return;
     }
     setExpectedLinesText(logs.join('\n'));
@@ -100,6 +100,9 @@ export function CreateChallengeModal({
       onCreated(response.challenge);
       setTitle('');
       setDescription('');
+      setDifficulty('MEDIUM');
+      setCode(DEFAULT_CHALLENGE_CODE);
+      setExpectedLinesText('1\n4\n3\n2');
       handleClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create challenge.');
@@ -133,7 +136,7 @@ export function CreateChallengeModal({
             type="button"
             onClick={handleClose}
             className="rounded-lg p-1 text-inkmuted hover:bg-elevated hover:text-ink"
-            aria-label="Close modal"
+            aria-label={lang === 'en' ? 'Close modal' : t.closeModalAria}
           >
             <X className="h-4 w-4" />
           </button>

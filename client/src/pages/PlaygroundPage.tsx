@@ -9,6 +9,7 @@ import { Controls } from '../components/Controls';
 import { Editor } from '../components/Editor';
 import { PlainIntroMark } from '../components/StudioLogos';
 import { VisualizerBoard } from '../components/VisualizerBoard';
+import { formatIndex } from '../utils/formatters';
 
 interface PlaygroundPageProps {
   code: string;
@@ -51,7 +52,7 @@ export function PlaygroundPage({
   onChangeSpeed,
   onOpenFork,
 }: PlaygroundPageProps) {
-  const { isRtl, t } = useI18n();
+  const { isRtl, lang, t } = useI18n();
   const [showAstModal, setShowAstModal] = useState(false);
 
   useEffect(() => {
@@ -113,13 +114,13 @@ export function PlaygroundPage({
                 </span>
               </div>
               <p className="text-[11px] text-inkfaint">
-                by {activeSnippet.authorName} ·{' '}
+                {t.authorPrefix} {activeSnippet.authorName} ·{' '}
                 <span className="inline-flex items-center gap-1">
-                  <Eye className="h-3 w-3" /> {activeSnippet.views}
+                  <Eye className="h-3 w-3" /> {formatIndex(activeSnippet.views, lang)}
                 </span>{' '}
                 ·{' '}
                 <span className="inline-flex items-center gap-1">
-                  <GitFork className="h-3 w-3" /> {activeSnippet.forksCount}
+                  <GitFork className="h-3 w-3" /> {formatIndex(activeSnippet.forksCount, lang)}
                 </span>
               </p>
             </div>
@@ -234,7 +235,7 @@ export function PlaygroundPage({
                   type="button"
                   onClick={() => setShowAstModal(false)}
                   className="rounded-lg p-1 text-inkmuted hover:bg-elevated hover:text-ink"
-                  aria-label="Close AST modal"
+                  aria-label={t.closeAstAria}
                 >
                   <X className="h-4 w-4" />
                 </button>

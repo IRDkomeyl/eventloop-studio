@@ -9,6 +9,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
+import { formatIndex } from '../utils/formatters';
 
 interface ControlsProps {
   hasTrace: boolean;
@@ -42,7 +43,7 @@ export function Controls({
   onSeekStep,
   onChangeSpeed,
 }: ControlsProps) {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
   const maxIndex = Math.max(0, totalSteps - 1);
   const canStepBack = hasTrace && currentStepIndex > 0;
   const canStepForward = hasTrace && currentStepIndex < maxIndex;
@@ -78,7 +79,7 @@ export function Controls({
             disabled={!hasTrace}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             title={t.resetStep}
-            aria-label="Reset"
+            aria-label={lang === 'en' ? 'Reset' : t.resetStep}
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </motion.button>
@@ -90,7 +91,7 @@ export function Controls({
             disabled={!canStepBack}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             title={t.stepBack}
-            aria-label="Step Back"
+            aria-label={lang === 'en' ? 'Step Back' : t.stepBack}
           >
             <SkipBack className="h-3.5 w-3.5 rtl:rotate-180" />
           </motion.button>
@@ -127,7 +128,7 @@ export function Controls({
             disabled={!canStepForward}
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             title={t.stepForward}
-            aria-label="Step Forward"
+            aria-label={lang === 'en' ? 'Step Forward' : t.stepForward}
           >
             <SkipForward className="h-3.5 w-3.5 rtl:rotate-180" />
           </motion.button>
@@ -146,7 +147,7 @@ export function Controls({
               const factor = Number(e.target.value);
               onChangeSpeed(Math.round(BASE_SPEED_MS / factor));
             }}
-            aria-label="Animation speed"
+            aria-label={lang === 'en' ? 'Animation speed' : t.animSpeedAria}
             title={`${t.speedLabel} (${speedMultiplier}x)`}
             className="studio-scrubber h-1.5 w-20 cursor-pointer appearance-none rounded-lg bg-elevated"
           />
@@ -158,8 +159,19 @@ export function Controls({
 
       {/* Step Progress Scrubber */}
       <div className="flex items-center gap-3">
-        <span dir="ltr" className="min-w-[84px] rounded-full border studio-border bg-surface px-2.5 py-0.5 text-center font-mono text-[11px] text-inkmuted">
-          {hasTrace ? `Step ${currentStepIndex + 1} / ${totalSteps}` : 'Step 0 / 0'}
+        <span
+          dir={lang === 'en' ? 'ltr' : undefined}
+          className={`min-w-[84px] rounded-full border studio-border bg-surface px-2.5 py-0.5 text-center text-[11px] text-inkmuted ${
+            lang === 'en' ? 'font-mono' : ''
+          }`}
+        >
+          {lang === 'fa'
+            ? hasTrace
+              ? `فریم ${formatIndex(currentStepIndex + 1, lang)} / ${formatIndex(totalSteps, lang)}`
+              : 'فریم ۰ / ۰'
+            : hasTrace
+              ? `Step ${currentStepIndex + 1} / ${totalSteps}`
+              : 'Step 0 / 0'}
         </span>
         <input
           type="range"
@@ -168,7 +180,7 @@ export function Controls({
           value={hasTrace ? currentStepIndex : 0}
           disabled={!hasTrace || totalSteps <= 1}
           onChange={(e) => onSeekStep(Number(e.target.value))}
-          aria-label="Step progress slider"
+          aria-label={t.stepProgressAria}
           className="studio-scrubber h-1.5 flex-1 cursor-pointer appearance-none rounded-lg bg-elevated disabled:cursor-not-allowed disabled:opacity-40"
         />
       </div>

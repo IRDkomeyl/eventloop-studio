@@ -16,6 +16,7 @@ import { StudioSpotlightCard } from '../components/MotionPrimitives';
 import { LevelPips, NavArenaMark, PlainIntroMark } from '../components/StudioLogos';
 import { StudioSelect } from '../components/StudioSelect';
 import { useI18n } from '../context/I18nContext';
+import { localizeChallenge } from '../data/challengeTranslations';
 import { api, type ChallengeDTO, type Difficulty } from '../services/api';
 import { formatIndex } from '../utils/formatters';
 
@@ -181,7 +182,7 @@ export function ChallengesPage({ onVisualizeWhy }: ChallengesPageProps) {
 
             <StudioSelect
               value={sort}
-              ariaLabel="Sort challenges"
+              ariaLabel={t.sortChallengesAria}
               align="end"
               options={[
                 { value: 'difficulty_asc', label: t.sortEasiestFirst },
@@ -224,7 +225,9 @@ export function ChallengesPage({ onVisualizeWhy }: ChallengesPageProps) {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {challenges.map((challenge, idx) => (
+            {challenges.map((challenge, idx) => {
+              const display = localizeChallenge(challenge, lang);
+              return (
               <StudioSpotlightCard
                 key={challenge.id}
                 delay={Math.min(idx * 0.02, 0.22)}
@@ -246,10 +249,10 @@ export function ChallengesPage({ onVisualizeWhy }: ChallengesPageProps) {
                   </div>
 
                   <h2 dir="auto" className="font-display text-sm font-bold text-ink transition group-hover:text-accent sm:text-[15px]">
-                    {challenge.title}
+                    {display.title}
                   </h2>
                   <p dir="auto" className="mt-1.5 line-clamp-2 text-xs leading-[1.85] text-inkmuted rtl:leading-[2.05]">
-                    {challenge.description}
+                    {display.description}
                   </p>
 
                   <pre
@@ -271,7 +274,8 @@ export function ChallengesPage({ onVisualizeWhy }: ChallengesPageProps) {
                   </span>
                 </div>
               </StudioSpotlightCard>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -289,7 +293,18 @@ export function ChallengesPage({ onVisualizeWhy }: ChallengesPageProps) {
           open={createOpen}
           onClose={() => setCreateOpen(false)}
           onCreated={(created) => {
-            setChallenges((prev) => [created, ...prev]);
+            const filterChanged =
+              (difficulty !== 'ALL' && created.difficulty !== difficulty) ||
+              search.trim().length > 0;
+            if (difficulty !== 'ALL' && created.difficulty !== difficulty) {
+              setDifficulty('ALL');
+            }
+            if (search.trim().length > 0) {
+              setSearch('');
+            }
+            if (!filterChanged) {
+              void fetchChallenges();
+            }
           }}
         />
       </div>

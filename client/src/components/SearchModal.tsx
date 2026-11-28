@@ -84,7 +84,7 @@ export function SearchModal({ open, onClose, onSelectPath }: SearchModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close search"
+                aria-label={t.closeSearchAria}
                 className="rounded-lg p-1 text-inkmuted hover:bg-elevated hover:text-ink"
               >
                 <X className="h-4 w-4" />

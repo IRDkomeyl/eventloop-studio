@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CODE_PRESETS, runSimulation } from '../src/engine';
+import { localizeSimulationError } from '../src/engine/localizeTrace';
 
 function getLogs(code: string): string[] {
   const result = runSimulation(code);
@@ -417,8 +418,28 @@ recurse();
       expect(arrowEscape.ok).toBe(false);
       expect(arrowEscape.error?.type).toBe('security');
 
+      const templateEscape = runSimulation('(() => {})[`constructor`]("return 1")()');
+      expect(templateEscape.ok).toBe(false);
+      expect(templateEscape.error?.type).toBe('security');
+
       const safeObj = getLogs(`const o = { eval: 10, x: {} }; console.log(o.eval, typeof o.x.constructor.name, typeof process);`);
       expect(safeObj).toEqual(['10 string undefined']);
+    });
+
+    it('localizes simulation errors cleanly for Persian (FA) and English (EN)', () => {
+      const emptyRes = runSimulation('   ');
+      expect(emptyRes.ok).toBe(false);
+      const enErr = localizeSimulationError(emptyRes.error!, 'en');
+      const faErr = localizeSimulationError(emptyRes.error!, 'fa');
+      expect(enErr.title).toContain('JavaScript Syntax Error');
+      expect(faErr.title).toContain('خطای نگارشی جاوااسکریپت');
+      expect(faErr.message).toContain('ادیتور خالیه');
+
+      const guardRes = runSimulation('while (true) {}');
+      expect(guardRes.ok).toBe(false);
+      const faGuard = localizeSimulationError(guardRes.error!, 'fa');
+      expect(faGuard.title).toContain('توقف خودکار توسط محافظ ایمنی');
+      expect(faGuard.message).toContain('500');
     });
 
     it('supports for-await-of loops, Promise.any, Promise.withResolvers, and non-iterable Promise.all rejections', () => {

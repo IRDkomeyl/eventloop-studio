@@ -111,17 +111,17 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-40 border-b studio-border bg-canvas/88 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.04)]">
-      <div className="relative mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6">
+      <div className="relative mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-6">
         {/* Brand Identity: Clean Editorial Wordmark (No Redundant Logo Icon) */}
         <motion.button
           type="button"
           whileHover={{ scale: 1.015 }}
           whileTap={{ scale: 0.975 }}
           onClick={() => handleMobileNav('/')}
-          className="relative z-10 flex min-w-0 max-w-full shrink-0 items-center text-start md:max-w-[165px] lg:max-w-[235px]"
+          className="relative z-10 flex min-w-0 shrink items-center text-start md:max-w-[165px] md:shrink-0 lg:max-w-[235px]"
         >
           <div className="min-w-0">
-            <div className="font-display truncate text-[15px] font-bold tracking-tight text-ink sm:text-[16px]">
+            <div className="font-display truncate text-[14px] font-bold tracking-tight text-ink sm:text-[16px]">
               {t.brandName}
             </div>
             <div
@@ -176,13 +176,13 @@ export function TopBar({
         </div>
 
         {/* End Utilities: Search, Sandbox Actions, Language, Theme, Mobile Drawer Toggle */}
-        <div className="relative z-10 flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="relative z-10 flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Mobile Search Icon */}
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label={t.searchTopics}
-            className="flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:border-accent/45 hover:text-ink md:hidden"
+            className="flex h-7 w-7 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:border-accent/45 hover:text-ink sm:h-8 sm:w-8 md:hidden"
           >
             <Search className="h-3.5 w-3.5" />
           </button>
@@ -214,7 +214,7 @@ export function TopBar({
                 type="button"
                 aria-label={t.presetsLabel}
                 onClick={() => setPresetsOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border studio-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition hover:border-accent/45 sm:px-3"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border studio-border bg-surface px-2 py-1 text-xs font-medium text-ink transition hover:border-accent/45 sm:gap-1.5 sm:px-3 sm:py-1.5"
               >
                 <Sparkles className="h-3.5 w-3.5 text-accent" />
                 <span className="hidden xl:inline">{t.presetsLabel}</span>
@@ -312,7 +312,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => setLang('en')}
-              className={`relative rounded-full px-2 py-1 font-mono text-[11px] font-semibold transition sm:px-2.5 ${
+              className={`relative rounded-full px-1.5 py-1 font-mono text-[10.5px] font-semibold transition sm:px-2.5 sm:text-[11px] ${
                 lang === 'en' ? 'text-ink' : 'text-inkmuted hover:text-ink'
               }`}
             >
@@ -328,7 +328,7 @@ export function TopBar({
             <button
               type="button"
               onClick={() => setLang('fa')}
-              className={`relative rounded-full px-2 py-1 text-[11px] font-semibold transition sm:px-2.5 ${
+              className={`relative rounded-full px-1.5 py-1 text-[10.5px] font-semibold transition sm:px-2.5 sm:text-[11px] ${
                 lang === 'fa' ? 'text-ink' : 'text-inkmuted hover:text-ink'
               }`}
             >
@@ -350,7 +350,7 @@ export function TopBar({
             onClick={(e) => toggleTheme(e)}
             aria-label={theme === 'dark' ? t.themeLight : t.themeDark}
             title={theme === 'dark' ? t.themeLight : t.themeDark}
-            className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border studio-border bg-surface text-inkmuted transition hover:border-accent/45 hover:text-ink"
+            className="relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border studio-border bg-surface text-inkmuted transition hover:border-accent/45 hover:text-ink sm:h-8 sm:w-8"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
@@ -375,7 +375,7 @@ export function TopBar({
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:text-ink md:hidden"
+            className="flex h-7 w-7 items-center justify-center rounded-full border studio-border bg-surface text-inkmuted transition hover:text-ink sm:h-8 sm:w-8 md:hidden"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
